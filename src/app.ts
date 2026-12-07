@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import { notFoundMiddleware } from "./middleware/not-found.middleware";
+import { errorMiddleware } from "./middleware/error.middleware";
 
 const app = express();
 
@@ -14,5 +16,7 @@ app.get("/", (_req, res) => {
   });
 });
 
+app.use(notFoundMiddleware)
+app.use(errorMiddleware)
 
 export default app;
