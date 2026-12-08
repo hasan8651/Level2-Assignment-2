@@ -1,7 +1,7 @@
 
 import type { Request, Response, NextFunction } from "express";
-import { signupUser } from "./auth.service";
-import { signupValidationSchema } from "./auth.validation";
+import { loginUser, signupUser } from "./auth.service";
+import { loginValidationSchema, signupValidationSchema } from "./auth.validation";
 
 export const signupController = async (
   req: Request,
@@ -17,6 +17,27 @@ export const signupController = async (
     message: "User registered successfully",
     data: user
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+export const loginController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const validatedData = loginValidationSchema.parse(req.body);
+
+    const result = await loginUser(validatedData);
+
+  res.status(200).json({
+  success: true,
+  message: "Login successful",
+  data: result
+  });
   } catch (error) {
     next(error);
   }
