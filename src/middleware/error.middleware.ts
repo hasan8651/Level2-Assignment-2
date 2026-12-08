@@ -1,11 +1,12 @@
 import type { ErrorRequestHandler } from "express";
 import { AppError } from "../utils/app-error";
+import { ZodError } from "zod";
 
 export const errorMiddleware: ErrorRequestHandler = (
   err,
-  req,
+  _req,
   res,
-  next
+  _next
 ) => {
   console.error(err);
 
@@ -16,6 +17,18 @@ export const errorMiddleware: ErrorRequestHandler = (
       ...(err.errors && { errors: err.errors })
     });
 
+    return;
+  }
+
+  if (err instanceof ZodError) {
+    res.status(400).json({
+      success: false,
+      message: "Validation Error",
+      errors: err.issues.map((issue) => ({
+        field: issue.path.join("."),
+        message: issue.message
+      }))
+    });
     return;
   }
 
