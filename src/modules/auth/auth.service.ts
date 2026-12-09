@@ -1,4 +1,3 @@
-
 import bcrypt from "bcrypt";
 import { pool } from "../../config/db";
 import { AppError } from "../../utils/app-error";

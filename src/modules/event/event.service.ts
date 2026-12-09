@@ -1,4 +1,3 @@
-
 import z from "zod";
 import { pool } from "../../config/db";
 import { AppError } from "../../utils/app-error";
@@ -58,11 +57,9 @@ export const createEvent = async (
 };
 
 
-
 export const getAllEvents = async (search?: string) => {
   let query = `
-    SELECT *
-    FROM events
+    SELECT * FROM events
   `;
 
   const values: string[] = [];
@@ -124,7 +121,6 @@ export const getSingleEvent = async (eventId: number) => {
     updated_at: event.updated_at
   };
 };
-
 
 
 type UpdateEventData = z.infer<typeof updateEventValidationSchema>;

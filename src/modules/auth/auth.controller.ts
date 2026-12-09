@@ -1,4 +1,3 @@
-
 import type { Request, Response, NextFunction } from "express";
 import { loginUser, signupUser } from "./auth.service";
 import { loginValidationSchema, signupValidationSchema } from "./auth.validation";

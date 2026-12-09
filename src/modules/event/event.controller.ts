@@ -1,4 +1,3 @@
-
 import type { Request, Response, NextFunction } from "express";
 import { createEventValidationSchema, updateEventValidationSchema } from "./event.validation";
 import { createEvent, deleteEvent, getAllEvents, getSingleEvent, updateEvent } from "./event.service";

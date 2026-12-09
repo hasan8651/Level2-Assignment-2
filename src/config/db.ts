@@ -1,7 +1,6 @@
 import pg from "pg";
 import config from "./env";
 
-
 const { Pool } = pg;
 
 export const pool = new Pool({
@@ -16,4 +15,3 @@ pool.on("connect",()=>{
 pool.on("error",(error: Error)=>{
   console.error("Database Error:",error);
 });
-
