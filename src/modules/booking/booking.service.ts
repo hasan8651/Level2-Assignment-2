@@ -79,19 +79,23 @@ export const createBooking = async (
 
 export const getMyBookings = async (attendeeId: number) => {
   const result = await pool.query(
-    `SELECT
-      bookings.*,
-      json_build_object(
-        'id', events.id,
-        'title', events.title,
-        'date', events.date,
-        'location', events.location
-      ) AS event
-     FROM bookings
-     INNER JOIN events
-     ON bookings.event_id = events.id
-     WHERE bookings.attendee_id = $1
-     ORDER BY bookings.created_at DESC`,
+  `SELECT
+  bookings.id,
+  json_build_object(
+    'id', events.id,
+    'title', events.title,
+    'date', events.date,
+    'location', events.location
+  ) AS event,
+  bookings.tickets_booked,
+  bookings.total_price,
+  bookings.status,
+  bookings.created_at
+FROM bookings
+INNER JOIN events
+  ON bookings.event_id = events.id
+WHERE bookings.attendee_id = $1
+ORDER BY bookings.created_at DESC`,
     [attendeeId]
   );
 

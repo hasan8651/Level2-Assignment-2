@@ -2,6 +2,7 @@ import { Router } from "express";
 import { createEventController, deleteEventController, getAllEventsController, getSingleEventController, updateEventController } from "./event.controller";
 import { authMiddleware } from "../../middleware/auth.middleware";
 import { roleMiddleware } from "../../middleware/role.middleware";
+import { eventExistsMiddleware } from "../../middleware/event-exists.middleware";
 
 const router = Router();
 
@@ -18,6 +19,7 @@ router.post(
 router.patch(
   "/:id",
   authMiddleware,
+  eventExistsMiddleware,
   roleMiddleware("organizer"),
   updateEventController
 );
@@ -25,6 +27,7 @@ router.patch(
 router.delete(
   "/:id",
   authMiddleware,
+  eventExistsMiddleware,
   roleMiddleware("organizer"),
   deleteEventController
 );
