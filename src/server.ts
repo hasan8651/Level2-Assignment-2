@@ -15,4 +15,8 @@ console.error("Failed to connect server:", error);
 }
 };
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
