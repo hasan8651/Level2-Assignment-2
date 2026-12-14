@@ -118,10 +118,18 @@ The API will run locally at:
 
 Protected endpoints require a valid JWT token.
 
-Add the following header to your request:
+Add the token to the `Authorization` header using either of the following formats:
+
+**Format 1: Bearer Token**
 
 ```http
-Authorization: Bearer YOUR_JWT_TOKEN
+Authorization: Bearer <JWT_TOKEN>
+```
+
+**Format 2: Direct Token**
+
+```http
+Authorization: <JWT_TOKEN>
 ```
 
 ### User Roles
